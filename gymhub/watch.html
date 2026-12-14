@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<title>GYMHUB</title>
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="index.html" aria-label="GYMHUB, accueil"><span class="logo-gym">GYM</span><span class="logo-hub">HUB</span></a>
+  <nav class="tabs" aria-label="Menu principal">
+    <a href="index.html">Vidéos</a>
+    <a href="admin.html">Ajouter</a>
+  </nav>
+</header>
+<main id="watch" hidden>
+  <div class="stage" id="scene" data-orientation="paysage">
+    <div class="a-titre">
+      <h1 id="titre"></h1>
+      <div class="ticker" id="bandeau" role="marquee" aria-label="Hashtags"></div>
+    </div>
+    <aside class="ad a-pubg" id="pubg" aria-label="Publicité"></aside>
+    <div class="a-lecteur">
+      <div class="cadre" id="cadre"><video id="lecteur" controls playsinline preload="metadata"></video></div>
+    </div>
+    <aside class="ad a-pubd" id="pubd" aria-label="Publicité"></aside>
+    <div class="a-createur" id="createur"></div>
+    <div class="a-desc"><p id="desc"></p></div>
+    <a class="a-retour" href="index.html">Retour au menu</a>
+  </div>
+</main>
+<main id="introuvable" class="introuvable" hidden>
+  <h1>Vidéo introuvable</h1>
+  <p>Ce lien ne correspond à aucune vidéo de GYMHUB.</p>
+  <a class="bouton" href="index.html">Retour au menu</a>
+</main>
+<script src="data/videos.js"></script>
+<script src="js/common.js"></script>
+<script src="js/watch.js"></script>
+</body>
+</html>

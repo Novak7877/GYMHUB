@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<title>Ajouter une vidéo – GYMHUB</title>
+<meta name="robots" content="noindex">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="index.html" aria-label="GYMHUB, accueil"><span class="logo-gym">GYM</span><span class="logo-hub">HUB</span></a>
+  <nav class="tabs" aria-label="Menu principal">
+    <a href="index.html">Vidéos</a>
+    <a href="admin.html" aria-current="page">Ajouter</a>
+  </nav>
+</header>
+<main class="admin">
+  <h1>Ajouter une vidéo</h1>
+  <p class="intro">Choisis ta vidéo, remplis les infos : la page prépare le bloc à coller dans <b>data/videos.js</b> et la miniature. Rien n’est envoyé sur internet depuis cette page.</p>
+  <div class="admin-grille">
+    <section aria-label="Informations de la vidéo">
+      <div class="champ"><label for="fFichier">Fichier vidéo</label><input id="fFichier" type="file" accept="video/*"></div>
+      <div class="champ"><label for="fTitre">Titre</label><input id="fTitre" type="text" autocomplete="off"></div>
+      <div class="champ"><label for="fCreateur">Créateur</label><select id="fCreateur"></select></div>
+      <div id="nouveau" hidden>
+        <div class="champ"><label for="fNom">Nom du nouveau créateur</label><input id="fNom" type="text" autocomplete="off"></div>
+        <div class="champ"><label for="fAvatar">Photo de profil</label><input id="fAvatar" type="text" placeholder="assets/avatars/prenom.jpg" autocomplete="off"><small>Mets l’image dans assets/avatars/ puis écris son chemin. Vide : pastille jaune avec l’initiale.</small></div>
+      </div>
+      <div class="champ"><label for="fTags">Hashtags</label><input id="fTags" type="text" placeholder="deadlift hardcore" autocomplete="off"><small>Sépare-les par un espace ou une virgule.</small></div>
+      <div class="champ"><label for="fDate">Date</label><input id="fDate" type="date"></div>
+      <div class="champ"><label for="fDesc">Description (facultatif)</label><textarea id="fDesc" rows="3"></textarea></div>
+    </section>
+    <section aria-label="Résultat">
+      <div class="apercu" id="apercu" hidden>
+        <img id="miniature" alt="Miniature générée">
+        <p id="format"></p>
+        <a class="bouton bouton-vide" id="dlMiniature" download>Télécharger la miniature</a>
+      </div>
+      <ol class="etapes">
+        <li><b>Mets la vidéo</b> dans le dossier <b>videos/</b> et la miniature dans <b>thumbnails/</b> (sans espaces dans les noms).</li>
+        <li><b>Copie le bloc</b> ci-dessous au début de la liste <b>videos</b> dans data/videos.js.</li>
+        <li><b>Envoie les fichiers sur GitHub.</b> Le site se met à jour en une minute.</li>
+      </ol>
+      <p id="nomHint" class="intro" hidden></p>
+      <pre class="code" id="sortieVideo" tabindex="0">Choisis une vidéo pour commencer.</pre>
+      <button class="bouton" type="button" id="copierVideo">Copier le bloc vidéo</button>
+      <div id="blocCreateur" hidden style="margin-top:1.5rem">
+        <p class="intro">Nouveau créateur : ajoute aussi ce bloc dans la liste <b>creators</b>.</p>
+        <pre class="code" id="sortieCreateur" tabindex="0"></pre>
+        <button class="bouton bouton-vide" type="button" id="copierCreateur">Copier le bloc créateur</button>
+      </div>
+    </section>
+  </div>
+  <video id="sonde" muted playsinline preload="auto" hidden></video>
+</main>
+<script src="data/videos.js"></script>
+<script src="js/common.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

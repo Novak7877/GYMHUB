@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<title>GYMHUB</title>
+<meta name="description" content="GYMHUB : les vidéos de la team.">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="index.html" aria-label="GYMHUB, accueil"><span class="logo-gym">GYM</span><span class="logo-hub">HUB</span></a>
+  <nav class="tabs" aria-label="Menu principal">
+    <a href="index.html" aria-current="page">Vidéos</a>
+    <a href="admin.html">Ajouter</a>
+  </nav>
+</header>
+<main>
+  <section class="home-head">
+    <h1>Dernières vidéos</h1>
+    <label class="search"><span class="sr">Rechercher une vidéo</span><input id="recherche" type="search" placeholder="Titre, nom ou #hashtag" autocomplete="off"></label>
+  </section>
+  <section id="grille" class="grid" aria-live="polite"></section>
+</main>
+<script src="data/videos.js"></script>
+<script src="js/common.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>
